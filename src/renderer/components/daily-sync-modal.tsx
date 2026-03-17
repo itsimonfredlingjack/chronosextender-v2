@@ -88,7 +88,7 @@ export function DailySyncModal({ isOpen, onClose, sessions }: DailySyncModalProp
                 onClick={handleCopy}
                 className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-colors duration-200 ${
                   isCopied
-                    ? "border border-[var(--category-green)]/40 bg-[var(--category-green)]/15 text-[var(--category-green)]"
+                    ? "border border-[var(--category-success)]/40 bg-[var(--category-success)]/15 text-[var(--category-success)]"
                     : `border border-[var(--glass-border)] bg-[rgba(255,255,255,0.03)] text-[var(--text-primary)] hover:bg-[var(--bg-raised)] ${interactiveStateClasses.focus}`
                 }`}
               >

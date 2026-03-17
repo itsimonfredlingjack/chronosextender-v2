@@ -40,7 +40,7 @@ const integrationEvents: ActivityEvent[] = [
     appName: "Cursor",
     windowTitle: "Feature work",
     summary: "Build production UI",
-    projectHint: "Chronos",
+    projectHint: "Time skip",
     signals: ["build", "feature"],
     source: "ai",
     confidence: 0.94,
@@ -73,7 +73,7 @@ const syncReadyEvents: ActivityEvent[] = [
     appName: "Cursor",
     windowTitle: "Delivery work",
     summary: "Finalize deliverables",
-    projectHint: "Chronos",
+    projectHint: "Time skip",
     signals: ["delivery", "planning"],
     source: "ai",
     confidence: 0.93,
@@ -85,7 +85,7 @@ describe("renderer integration", () => {
   it("exposes accessible labels for search and drawer close controls", async () => {
     render(<TimeReportingWorkspace events={integrationEvents} runtime={integrationRuntime} targetHours={4} />);
 
-    expect(screen.getByRole("textbox", { name: /ask chronos/i })).toBeInTheDocument();
+    expect(screen.getByRole("textbox", { name: /ask time skip/i })).toBeInTheDocument();
 
     await userEvent.click(screen.getByTestId("review-item-issue-session-1"));
 
@@ -109,7 +109,7 @@ describe("renderer integration", () => {
     const summaryInput = screen.getByDisplayValue("Investigate undefined activity");
 
     await userEvent.clear(projectInput);
-    await userEvent.type(projectInput, "Chronos");
+    await userEvent.type(projectInput, "Time skip");
 
     await userEvent.clear(summaryInput);
     await userEvent.type(summaryInput, "Classify and align investigation with release prep");

@@ -43,26 +43,26 @@ export const themeTokens: ThemeTokens = {
   bgRaised: "rgba(255, 255, 255, 0.075)",
   borderDefault: "rgba(173, 185, 214, 0.14)",
   borderSoft: "rgba(193, 203, 229, 0.22)",
-  textPrimary: "#f5f7fb",
-  textSecondary: "rgba(223, 230, 245, 0.76)",
-  textMuted: "rgba(179, 190, 214, 0.68)",
+  textPrimary: "#F5F7FB",
+  textSecondary: "rgba(223, 230, 245, 0.86)",
+  textMuted: "rgba(179, 190, 214, 0.78)",
   
   // Tactical Canvas Canvas / Glass Surfaces
   surfaceCanvas: "#090a0c",
-  surfaceGlass: "rgba(18, 20, 26, 0.6)",
-  surfaceGlassStrong: "rgba(12, 14, 18, 0.8)",
-  surfaceGlassHover: "rgba(30, 34, 42, 0.65)",
+  surfaceGlass: "rgba(18, 20, 26, 0.68)",
+  surfaceGlassStrong: "rgba(12, 14, 18, 0.88)",
+  surfaceGlassHover: "rgba(36, 40, 49, 0.78)",
   
   // Borders
-  borderSubtle: "rgba(255, 255, 255, 0.04)",
-  borderActive: "rgba(255, 255, 255, 0.15)",
+  borderSubtle: "rgba(255, 255, 255, 0.06)",
+  borderActive: "rgba(255, 255, 255, 0.22)",
   highlightInner: "rgba(255, 255, 255, 0.06)",
   
   // Legacy mappings for stability (can be removed if all components updated)
-  glassSurface: "rgba(18, 20, 26, 0.6)",
-  glassSurfaceStrong: "rgba(12, 14, 18, 0.8)",
-  glassBorder: "rgba(255, 255, 255, 0.04)",
-  glassBorderBright: "rgba(255, 255, 255, 0.12)",
+  glassSurface: "rgba(18, 20, 26, 0.68)",
+  glassSurfaceStrong: "rgba(12, 14, 18, 0.88)",
+  glassBorder: "rgba(255, 255, 255, 0.06)",
+  glassBorderBright: "rgba(255, 255, 255, 0.22)",
   
   accentAuroraStart: "#5D71CF",
   accentAuroraEnd: "#7D8DE0",
@@ -70,13 +70,13 @@ export const themeTokens: ThemeTokens = {
   accentSlate500: "#6F84E8",
   accentSlate600: "#95A6F2",
   accentSlate700: "#D9E1FF",
-  focusRing: "rgba(111, 132, 232, 0.42)",
-  categorySuccess: "#34C759",    // green - verified, receipt
-  categoryFormal: "#5D5CE6",     // violet/blue-violet - legal, formal
-  categoryFinancial: "#FF375F",  // magenta/red - financial, invoice
-  categorySummary: "#FF9F0A",    // orange - summary, meetings
-  categoryNeutral: "#8E8E93",    // gray - neutral, analysis
-  categoryMedia: "#30B0C7",      // cyan - media, signal
+  focusRing: "rgba(111, 132, 232, 0.5)",
+  categorySuccess: "#95A6F2",    // accent slate - non-critical success state
+  categoryFormal: "#6F84E8",     // accent slate - formal/info state
+  categoryFinancial: "#FF375F",  // critical/error
+  categorySummary: "#8E8E93",    // neutralized summary state
+  categoryNeutral: "#8E8E93",    // neutral gray
+  categoryMedia: "#6F84E8",      // accent slate - media/info state
 };
 
 export const themeTokenSpec = {

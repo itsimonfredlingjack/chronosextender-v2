@@ -501,27 +501,29 @@ export default function TimeReportingWorkspace({
           />
         </div>
 
-        <header className="glass-panel-strong relative h-[92px] overflow-hidden rounded-2xl px-6" data-testid="workspace-header">
-          <div className="flex h-full items-center justify-between gap-4">
-            <div className="min-w-0 pr-4 flex items-center gap-4">
-              <PulseOrb state={orbState} />
-              <div>
-                <p className={microLabelClass}>Chronos Local AI</p>
+        <header className="glass-panel-strong relative min-h-[92px] overflow-hidden rounded-2xl px-6 py-5" data-testid="workspace-header">
+          <div className="flex h-full flex-wrap items-center justify-between gap-4">
+            <div className="min-w-[220px] pr-4 flex items-center gap-4">
+              <div className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--ai-accent-base)]/8 ring-1 ring-[var(--ai-accent-base)]/15">
+                <PulseOrb state={orbState} />
+              </div>
+              <div className="ai-system-badge">
+                <p className={microLabelClass}>Time skip Local AI</p>
                 <p className="mt-1.5 truncate font-mono text-[12px] tracking-[0.08em] text-[var(--text-secondary)]">{runtimeLabel}</p>
               </div>
             </div>
 
-            <div className="grid w-[min(940px,100%)] grid-cols-4 gap-3 border-l border-[var(--glass-border)] pl-5">
+            <div className="grid w-[min(940px,100%)] grid-cols-2 lg:grid-cols-4 gap-3 border-l border-[var(--glass-border)] pl-5">
               <div className="glass-panel group relative overflow-hidden rounded-xl px-4 py-3 transition-all duration-200 hover:bg-[var(--surface-glass-hover)]">
                 <p className={microLabelClass}>Coverage</p>
-                <p className="mt-2 font-display text-[30px] font-semibold tracking-tight tabular-nums text-[var(--text-primary)]" style={{ letterSpacing: "-0.04em" }} data-testid="status-coverage">
+                <p className="mt-2 font-display text-[24px] lg:text-[30px] font-semibold tracking-tight tabular-nums text-[var(--text-primary)]" style={{ letterSpacing: "-0.04em" }} data-testid="status-coverage">
                   {Math.round(state.metrics.coverage * 100)}%
                 </p>
               </div>
 
               <div className="glass-panel group relative overflow-hidden rounded-xl px-4 py-3 transition-all duration-200 hover:bg-[var(--surface-glass-hover)]">
                 <p className={microLabelClass}>Needs Attention</p>
-                <p className={`mt-2 font-display text-[30px] font-semibold tracking-tight tabular-nums ${state.metrics.unresolvedCount > 0 ? "text-[var(--category-financial)]" : "text-[var(--text-primary)]"}`} style={{ letterSpacing: "-0.04em" }} data-testid="status-unresolved">
+                <p className={`mt-2 font-display text-[24px] lg:text-[30px] font-semibold tracking-tight tabular-nums ${state.metrics.unresolvedCount > 0 ? "text-[var(--category-financial)]" : "text-[var(--text-primary)]"}`} style={{ letterSpacing: "-0.04em" }} data-testid="status-unresolved">
                   {state.metrics.unresolvedCount}
                 </p>
               </div>
@@ -533,7 +535,7 @@ export default function TimeReportingWorkspace({
                 <div className="relative z-10 flex items-center justify-between">
                   <p className={microLabelClass}>Tracked vs Target</p>
                 </div>
-                <p className="relative z-10 mt-2 font-mono text-[30px] font-semibold tracking-tight tabular-nums text-[var(--text-primary)]" style={{ letterSpacing: "-0.04em" }}>
+                <p className="relative z-10 mt-2 font-mono text-[24px] lg:text-[30px] font-semibold tracking-tight tabular-nums text-[var(--text-primary)]" style={{ letterSpacing: "-0.04em" }}>
                   {formatHours(state.metrics.trackedHours)}
                   <span className="mx-1.5 text-[20px] font-normal text-[var(--text-muted)]/50" style={{ letterSpacing: "normal" }}>/</span>
                   <span className="text-[20px] font-normal text-[var(--text-muted)]">{formatHours(state.metrics.targetHours)}</span>
@@ -543,7 +545,7 @@ export default function TimeReportingWorkspace({
               <div className="glass-panel group relative overflow-hidden rounded-xl px-4 py-3 transition-all duration-200 hover:bg-[var(--surface-glass-hover)]">
                 <p className={microLabelClass}>Submission State</p>
                 <div className="mt-2 flex items-center gap-2.5">
-                  <div className={`h-2.5 w-2.5 rounded-full ${state.metrics.submitReady ? "bg-[var(--category-success)] shadow-[0_0_10px_rgba(52,199,89,0.35)] animate-pulse" : "bg-[var(--category-summary)] shadow-[0_0_8px_rgba(255,159,10,0.22)]"}`} />
+                  <div className={`h-2.5 w-2.5 rounded-full ${state.metrics.submitReady ? "bg-[var(--category-success)] shadow-[0_0_10px_rgba(111,132,232,0.24)] animate-pulse" : "bg-[var(--category-summary)] shadow-[0_0_8px_rgba(142,142,147,0.22)]"}`} />
                   <AnimatePresence mode="wait" initial={false}>
                     {state.metrics.submitReady ? (
                       <motion.button
@@ -553,7 +555,7 @@ export default function TimeReportingWorkspace({
                         exit={prefersReducedMotion ? undefined : { opacity: 0, y: -4 }}
                         transition={contentTransition}
                         onClick={() => setIsDailySyncOpen(true)}
-                        className="font-display text-[30px] font-semibold tracking-tight text-[var(--category-success)] transition-colors duration-200 hover:text-[var(--text-primary)]"
+                        className="font-display text-[24px] lg:text-[30px] font-semibold tracking-tight text-[var(--category-success)] transition-colors duration-200 hover:text-[var(--text-primary)]"
                       >
                         Sync Ready
                       </motion.button>
@@ -564,7 +566,7 @@ export default function TimeReportingWorkspace({
                         animate={{ opacity: 1, y: 0 }}
                         exit={prefersReducedMotion ? undefined : { opacity: 0, y: -4 }}
                         transition={contentTransition}
-                        className="font-display text-[30px] font-semibold tracking-tight text-[var(--text-secondary)]"
+                        className="font-display text-[24px] lg:text-[30px] font-semibold tracking-tight text-[var(--text-secondary)]"
                       >
                         In Review
                       </motion.p>
@@ -827,7 +829,7 @@ export default function TimeReportingWorkspace({
               </div>
               <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-white/5">
                 <motion.div
-                  className={`h-full rounded-full transition-all duration-300 ${state.metrics.submitReady ? "bg-[var(--category-green)]" : "bg-[var(--accent-slate-500)]"}`}
+                  className={`h-full rounded-full transition-all duration-300 ${state.metrics.submitReady ? "bg-[var(--category-success)]" : "bg-[var(--accent-slate-500)]"}`}
                   animate={{ width: `${Math.max(queueProgress * 100, state.metrics.totalSessions === 0 ? 100 : 8)}%` }}
                   transition={surfaceTransition}
                 />
@@ -1010,7 +1012,7 @@ export default function TimeReportingWorkspace({
                   transition={{ duration: 0.3 }}
                   className={`rounded-xl border px-3.5 py-3.5 ${interactiveStateClasses.info}`}
                 >
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--category-cyan)]">AI rationale</p>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--category-media)]">AI rationale</p>
                   <p className="mt-2 text-sm leading-6 text-[var(--text-primary)]">
                     <Typewriter text={drawerExplanation.rationale} speed={18} />
                   </p>

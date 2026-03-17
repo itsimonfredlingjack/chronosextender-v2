@@ -10,7 +10,7 @@ const variants: Variants = {
   idle: {
     scale: [1, 1.08, 1],
     opacity: [0.36, 0.56, 0.36],
-    backgroundColor: "#5d71cf",
+    backgroundColor: "var(--accent-aurora-start)",
     boxShadow: "0 0 12px 2px rgba(93, 113, 207, 0.25)",
     transition: {
       duration: 4.4,
@@ -21,7 +21,7 @@ const variants: Variants = {
   processing: {
     scale: [1, 1.2, 1],
     opacity: [0.62, 0.92, 0.62],
-    backgroundColor: "#7d8de0",
+    backgroundColor: "var(--accent-aurora-end)",
     boxShadow: [
       "0 0 16px 4px rgba(125, 141, 224, 0.4), inset 0 0 4px rgba(255,255,255,0.2)",
       "0 0 24px 8px rgba(125, 141, 224, 0.55), inset 0 0 8px rgba(255,255,255,0.4)",
@@ -36,7 +36,7 @@ const variants: Variants = {
   success: {
     scale: [1, 1.5, 1],
     opacity: [1, 0],
-    backgroundColor: "#34c759",
+    backgroundColor: "var(--category-success)",
     boxShadow: "0 0 24px 12px rgba(52, 199, 89, 0.6)",
     transition: {
       duration: 0.6,
@@ -46,7 +46,7 @@ const variants: Variants = {
   error: {
     scale: [1, 1.2, 1, 1.2, 1],
     opacity: [0.8, 1, 0.8, 1, 0.8],
-    backgroundColor: "#ff375f",
+    backgroundColor: "var(--category-financial)",
     boxShadow: "0 0 18px 8px rgba(255, 55, 95, 0.5)",
     transition: {
       duration: 0.5,

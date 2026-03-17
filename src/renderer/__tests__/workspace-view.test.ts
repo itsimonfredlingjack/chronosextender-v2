@@ -7,7 +7,7 @@ const createSession = (index: number): WorkSession => ({
   id: `session-${index}`,
   title: `Session ${index}`,
   summary: `Summary ${index}`,
-  project: index % 2 === 0 ? "Chronos" : "Northstar",
+  project: index % 2 === 0 ? "Time skip" : "Northstar",
   startedAt: `2026-03-0${Math.min(index, 9)}T09:00:00.000Z`,
   endedAt: `2026-03-0${Math.min(index, 9)}T10:00:00.000Z`,
   durationMinutes: 60,

@@ -40,7 +40,7 @@ const events: ActivityEvent[] = [
     appName: "Cursor",
     windowTitle: "Feature work",
     summary: "Build production UI",
-    projectHint: "Chronos",
+    projectHint: "Time skip",
     signals: ["build", "feature"],
     source: "ai",
     confidence: 0.94,

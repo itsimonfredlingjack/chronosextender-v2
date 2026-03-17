@@ -25,15 +25,15 @@ const allowedRings = new Set([
 
 describe("project color mapping", () => {
   it("is deterministic for the same project name", () => {
-    const first = getProjectColor("Chronos AI");
-    const second = getProjectColor("Chronos AI");
+    const first = getProjectColor("Time skip AI");
+    const second = getProjectColor("Time skip AI");
 
     expect(first).toEqual(second);
   });
 
   it("maps projects only to the four allowed color families", () => {
     const names = [
-      "Chronos",
+      "Time skip",
       "Billing Pipeline",
       "Release Notes",
       "Platform Ops",

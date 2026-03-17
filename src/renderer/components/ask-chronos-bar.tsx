@@ -59,13 +59,13 @@ export function AskChronosBar({ onQueryChange, isProcessing, nlSummary }: AskChr
             y: isFocused ? 1 : 0,
           }}
           transition={{ type: "spring", stiffness: 420, damping: 34 }}
-          className={`relative mx-auto w-full max-w-3xl rounded-2xl p-1.5 transition-[background-color,border-color,box-shadow,transform,filter] duration-200 ease-out focus-within:ring-1 focus-within:ring-[var(--focus-ring)] focus-within:ring-offset-0 ${
+          className={`relative mx-auto w-full max-w-3xl rounded-2xl p-2 transition-[background-color,border-color,box-shadow,transform,filter] duration-200 ease-out focus-within:ring-1 focus-within:ring-[var(--focus-ring)] focus-within:ring-offset-0 ${
             isFocused
               ? "glass-panel-strong shadow-[var(--glass-shadow)]"
               : "glass-panel hover:bg-[var(--surface-glass-hover)]"
           }`}
         >
-          <div className="flex w-full items-center gap-3 rounded-xl px-4 py-3 bg-[var(--surface-subtle)] ring-1 ring-inset ring-[var(--border-subtle)]">
+          <div className="flex w-full items-center gap-3.5 rounded-xl px-5 py-3.5 bg-[var(--surface-subtle)] ring-1 ring-inset ring-[var(--border-subtle)]">
             {/* Search Icon / Loader */}
             <div className="flex h-5 w-5 shrink-0 items-center justify-center text-[var(--text-secondary)]">
               {isProcessing ? (
@@ -82,12 +82,12 @@ export function AskChronosBar({ onQueryChange, isProcessing, nlSummary }: AskChr
             <input
               ref={inputRef}
               type="text"
-              aria-label="Ask Chronos — filter timeline"
+              aria-label="Ask Time skip — filter timeline"
               value={inputValue}
               onFocus={() => setIsFocused(true)}
               onBlur={() => setIsFocused(false)}
               onChange={(e) => setInputValue(e.target.value)}
-              placeholder="Ask Chronos to filter your timeline (e.g. 'linear sessions last Tuesday')..."
+              placeholder="Ask Time skip to filter your timeline (e.g. 'linear sessions last Tuesday')..."
               className="flex-1 bg-transparent text-[15px] font-ui font-medium leading-6 text-[var(--text-primary)] outline-none placeholder:text-[var(--text-muted)]"
             />
 
@@ -98,10 +98,10 @@ export function AskChronosBar({ onQueryChange, isProcessing, nlSummary }: AskChr
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  className="flex shrink-0 items-center gap-1 text-[11px] font-medium text-[var(--text-muted)]"
+                  className="flex shrink-0 items-center gap-1.5 text-[11px] font-medium text-[var(--text-muted)]"
                 >
-                  <kbd className="rounded-md border border-[var(--border-subtle)] bg-[var(--surface-subtle)] px-1.5 py-0.5 font-mono">⌘</kbd>
-                  <kbd className="rounded-md border border-[var(--border-subtle)] bg-[var(--surface-subtle)] px-1.5 py-0.5 font-mono">K</kbd>
+                  <kbd className="flex h-6 min-w-[1.5rem] items-center justify-center rounded-md border border-[var(--border-subtle)] bg-[var(--surface-subtle)] px-1 font-mono text-[10px]">⌘</kbd>
+                  <kbd className="flex h-6 min-w-[1.5rem] items-center justify-center rounded-md border border-[var(--border-subtle)] bg-[var(--surface-subtle)] px-1 font-mono text-[10px]">K</kbd>
                 </motion.div>
               )}
               {inputValue && (

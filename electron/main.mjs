@@ -31,7 +31,7 @@ const createMainWindow = async () => {
     height: 980,
     minWidth: 1260,
     minHeight: 760,
-    title: "Chronos Extender",
+    title: "Time skip",
     backgroundColor: "#E9E6DE",
     titleBarStyle: "hiddenInset",
     trafficLightPosition: { x: 16, y: 16 },

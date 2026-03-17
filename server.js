@@ -24,9 +24,9 @@ const seedEvents = [
     startedAt: "2026-03-02T08:45:00.000Z",
     endedAt: "2026-03-02T11:45:00.000Z",
     appName: "Cursor",
-    windowTitle: "Chronos workspace architecture",
+    windowTitle: "Time skip workspace architecture",
     summary: "Implemented workbench composition and review flow",
-    projectHint: "Chronos",
+    projectHint: "Time skip",
     signals: ["workspace", "review", "react", "typescript"],
     source: "ai",
     confidence: 0.93,
@@ -39,7 +39,7 @@ const seedEvents = [
     appName: "Arc",
     windowTitle: "Interaction references",
     summary: "Researched premium desktop interaction language",
-    projectHint: "Chronos",
+    projectHint: "Time skip",
     signals: ["research", "interaction", "product"],
     source: "ai",
     confidence: 0.88,
@@ -65,7 +65,7 @@ const seedEvents = [
     appName: "Cursor",
     windowTitle: "Grouping pipeline",
     summary: "Built continuity-based event grouping into sessions",
-    projectHint: "Chronos",
+    projectHint: "Time skip",
     signals: ["grouping", "pipeline", "continuity"],
     source: "ai",
     confidence: 0.84,
@@ -91,7 +91,7 @@ const seedEvents = [
     appName: "Cursor",
     windowTitle: "State transitions",
     summary: "Implemented deterministic pending edited resolved transitions",
-    projectHint: "Chronos",
+    projectHint: "Time skip",
     signals: ["state", "reducer", "workflow"],
     source: "ai",
     confidence: 0.9,
@@ -130,7 +130,7 @@ const seedEvents = [
     appName: "Cursor",
     windowTitle: "Drawer UX",
     summary: "Polished drawer interactions and keyboard actions",
-    projectHint: "Chronos",
+    projectHint: "Time skip",
     signals: ["drawer", "keyboard", "interaction"],
     source: "ai",
     confidence: 0.91,
@@ -143,7 +143,7 @@ const seedEvents = [
     appName: "Cursor",
     windowTitle: "Renderer integration tests",
     summary: "Wrote queue to drawer integration tests",
-    projectHint: "Chronos",
+    projectHint: "Time skip",
     signals: ["tests", "renderer", "vitest"],
     source: "ai",
     confidence: 0.88,
@@ -156,7 +156,7 @@ const seedEvents = [
     appName: "Arc",
     windowTitle: "Policy references",
     summary: "Investigated policy edge cases for billable confidence",
-    projectHint: "Chronos",
+    projectHint: "Time skip",
     signals: ["policy", "billing", "confidence"],
     source: "ai",
     confidence: 0.82,
@@ -182,7 +182,7 @@ const seedEvents = [
     appName: "Cursor",
     windowTitle: "AI adapter seam",
     summary: "Implemented mock and ollama adapter seam",
-    projectHint: "Chronos",
+    projectHint: "Time skip",
     signals: ["ai", "adapter", "ipc"],
     source: "ai",
     confidence: 0.92,
@@ -221,7 +221,7 @@ const seedEvents = [
     appName: "Cursor",
     windowTitle: "Release hardening",
     summary: "Final quality pass and build verification",
-    projectHint: "Chronos",
+    projectHint: "Time skip",
     signals: ["release", "quality", "verification"],
     source: "ai",
     confidence: 0.9,
@@ -512,7 +512,7 @@ function createChronosServer() {
       },
     },
     "openai/widgetDescription":
-      "Displays Chronos workspace metrics, grouped sessions, and the unresolved review queue.",
+      "Displays Time skip workspace metrics, grouped sessions, and the unresolved review queue.",
   };
 
   if (process.env.CHRONOS_WIDGET_DOMAIN) {
@@ -534,9 +534,9 @@ function createChronosServer() {
     server,
     "chronos_get_workspace",
     {
-      title: "Get Chronos workspace",
+      title: "Get Time skip workspace",
       description:
-        "Use this when you need session timelines, grouped workstreams, and submission metrics for Chronos time reporting.",
+        "Use this when you need session timelines, grouped workstreams, and submission metrics for Time skip time reporting.",
       inputSchema: {
         project: z.string().min(1).optional(),
         includeResolved: z.boolean().optional(),
@@ -574,9 +574,9 @@ function createChronosServer() {
     server,
     "chronos_render_workspace",
     {
-      title: "Render Chronos workspace widget",
+      title: "Render Time skip workspace widget",
       description:
-        "Use this when you want the Chronos workspace rendered visually. Call chronos_get_workspace first when you need to narrow by project.",
+        "Use this when you want the Time skip workspace rendered visually. Call chronos_get_workspace first when you need to narrow by project.",
       inputSchema: {
         project: z.string().min(1).optional(),
         includeResolved: z.boolean().optional(),
@@ -605,7 +605,7 @@ function createChronosServer() {
         content: [
           {
             type: "text",
-            text: `Showing Chronos workspace with ${workspace.reviewQueue.length} review item(s).`,
+            text: `Showing Time skip workspace with ${workspace.reviewQueue.length} review item(s).`,
           },
         ],
       };
@@ -618,7 +618,7 @@ function createChronosServer() {
     {
       title: "Explain session classification",
       description:
-        "Use this when you need an AI rationale for why a Chronos session was classified the way it was.",
+        "Use this when you need an AI rationale for why a Time skip session was classified the way it was.",
       inputSchema: {
         sessionId: z.string().min(1),
         mode: z.enum(["mock", "ollama"]).optional(),
@@ -792,7 +792,7 @@ const httpServer = createServer(async (req, res) => {
   }
 
   if (req.method === "GET" && url.pathname === "/") {
-    res.writeHead(200, { "content-type": "text/plain" }).end("Chronosextender MCP server");
+    res.writeHead(200, { "content-type": "text/plain" }).end("Time skip MCP server");
     return;
   }
 
@@ -829,5 +829,5 @@ const httpServer = createServer(async (req, res) => {
 });
 
 httpServer.listen(port, () => {
-  console.log(`Chronosextender MCP server listening on http://localhost:${port}${MCP_PATH}`);
+  console.log(`Time skip MCP server listening on http://localhost:${port}${MCP_PATH}`);
 });

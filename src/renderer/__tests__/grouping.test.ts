@@ -11,7 +11,7 @@ const events: ActivityEvent[] = [
     appName: "Cursor",
     windowTitle: "Implementation",
     summary: "Build API reducer",
-    projectHint: "Chronos",
+    projectHint: "Time skip",
     signals: ["reducer", "api", "typescript"],
     source: "ai",
     confidence: 0.92,
@@ -24,7 +24,7 @@ const events: ActivityEvent[] = [
     appName: "Cursor",
     windowTitle: "Implementation",
     summary: "Tighten reducer tests",
-    projectHint: "Chronos",
+    projectHint: "Time skip",
     signals: ["reducer", "tests", "typescript"],
     source: "ai",
     confidence: 0.9,
@@ -50,7 +50,7 @@ const events: ActivityEvent[] = [
     appName: "Linear",
     windowTitle: "Client sync",
     summary: "Align backlog and handoff",
-    projectHint: "Chronos",
+    projectHint: "Time skip",
     signals: ["client", "handoff"],
     source: "rule",
     confidence: 0.8,
@@ -61,7 +61,7 @@ const events: ActivityEvent[] = [
 describe("buildSessionGroups", () => {
   it("merges continuity events into one meaningful session", () => {
     const groups = buildSessionGroups(events, { gapMinutes: 20 });
-    const chronosGroup = groups.find((group) => group.project === "Chronos");
+    const chronosGroup = groups.find((group) => group.project === "Time skip");
 
     expect(chronosGroup).toBeDefined();
     expect(chronosGroup?.sessions[0]?.eventIds).toEqual(["a", "b"]);
@@ -70,10 +70,10 @@ describe("buildSessionGroups", () => {
   it("keeps a workstream grouping model instead of day columns", () => {
     const groups = buildSessionGroups(events, { gapMinutes: 20 });
 
-    expect(groups.some((group) => group.project === "Chronos")).toBe(true);
+    expect(groups.some((group) => group.project === "Time skip")).toBe(true);
     expect(groups.some((group) => group.project === null)).toBe(true);
 
-    const chronosGroup = groups.find((group) => group.project === "Chronos");
+    const chronosGroup = groups.find((group) => group.project === "Time skip");
     expect(chronosGroup?.sessions).toHaveLength(2);
   });
 });
