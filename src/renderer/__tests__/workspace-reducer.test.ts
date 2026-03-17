@@ -24,7 +24,7 @@ const reducerEvents: ActivityEvent[] = [
     appName: "Cursor",
     windowTitle: "Build",
     summary: "Build reviewer features",
-    projectHint: "Chronos",
+    projectHint: "Time skip",
     signals: ["build", "review"],
     source: "ai",
     confidence: 0.95,
